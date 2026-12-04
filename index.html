@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antipodes Globe</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <aside id="panel">
+    <header>
+      <h1>Antipodes</h1>
+      <p class="sub">The orange overlay is every country flipped to the opposite side of the Earth. Where orange lands on land, the towns there have a counterpart on the far side. Click anywhere on the globe to look up its antipode.</p>
+    </header>
+
+    <section class="controls">
+      <label class="row">
+        <span>Max distance <b id="distVal">50 km</b></span>
+        <input id="dist" type="range" min="5" max="300" step="5" value="50" />
+      </label>
+      <label class="row">
+        <span>Smallest city in a pair</span>
+        <select id="minPop">
+          <option value="15000" selected>15,000+</option>
+          <option value="50000">50,000+</option>
+          <option value="100000">100,000+</option>
+          <option value="250000">250,000+</option>
+          <option value="1000000">1,000,000+</option>
+        </select>
+      </label>
+      <label class="row">
+        <span>Sort by</span>
+        <select id="sort">
+          <option value="close">Closest match</option>
+          <option value="big">Largest cities</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+      <input id="search" type="search" placeholder="Search a city or country…" />
+      <div class="toggles">
+        <label><input id="tGhost" type="checkbox" checked /> Antipode overlay</label>
+        <label><input id="tDots" type="checkbox" checked /> City dots</label>
+      </div>
+    </section>
+
+    <div id="stats"></div>
+    <ul id="list"></ul>
+    <button id="more" hidden>Show more</button>
+
+    <footer>
+      Cities: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (pop. 15k+) ·
+      Borders: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>
+    </footer>
+  </aside>
+
+  <main id="stage">
+    <div id="globe"></div>
+    <div id="legend">
+      <span><i class="sw land"></i>Land</span>
+      <span><i class="sw ghost"></i>Antipode of land</span>
+      <span><i class="dot real"></i>City</span>
+      <span><i class="dot ghostdot"></i>Partner's antipode</span>
+    </div>
+    <button id="flip" title="Look straight through the Earth to the other side">⇅ Flip to antipode</button>
+    <div id="detail" hidden></div>
+    <div id="loading">Loading the world…</div>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
